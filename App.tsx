@@ -123,17 +123,33 @@ export default function App() {
   );
 }
 
+const theme = {
+  bg: "#121613",          // tumma metsänvihreään taittava tausta
+  surface: "#1c221d",     // korttien ja syötekenttien pinta
+  surfaceAlt: "#262f28",  // passiiviset kategoriapillit
+  border: "#334036",      // hienovaraiset reunat
+  text: "#eef3ee",        // pääteksti
+  textMuted: "#9aa89e",   // kategoriat ja aputekstit
+  accent: "#4caf50",      // korostus (lisää-nappi ja aktiivinen kategoria)
+  accentText: "#0d1a0e",  // tumma teksti vihreän päällä
+  danger: "#ef5350",      // poista-nappi
+  packedText: "#6f7d73",  // pakatut kamat
+};
+
+
 const styles = StyleSheet.create({
-  container: { 
-    flex: 1, 
-    padding: 16, 
+  container: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
     paddingTop: 48,
-    backgroundColor: "#f5f5f5" 
+    backgroundColor: theme.bg,
   },
-  title: { 
-    fontSize: 22, 
-    fontWeight: "bold", 
-    marginBottom: 12 
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 12,
+    color: theme.text,
   },
   inputRow: { 
     flexDirection: "row", 
@@ -142,42 +158,83 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: theme.surface,
+    color: theme.text,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: theme.border,
   },
   addBtn: {
-    backgroundColor: "#2e7d32",
+    backgroundColor: theme.accent,
     justifyContent: "center",
     paddingHorizontal: 16,
     borderRadius: 8,
   },
-  addBtnText: { color: "#fff", fontWeight: "bold" },
-  catRow: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 16 },
+  addBtnText: { 
+    color: theme.accentText, 
+    fontWeight: "bold" 
+  },
+  catRow: { 
+    flexDirection: "row", 
+    flexWrap: "wrap", 
+    gap: 6, 
+    marginBottom: 16 
+  },
   catBtn: {
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 16,
-    backgroundColor: "#e0e0e0",
+    backgroundColor: theme.surfaceAlt,
+    borderWidth: 1,
+    borderColor: theme.border,
   },
-  catBtnActive: { backgroundColor: "#2e7d32" },
-  catText: { fontSize: 12, color: "#333" },
-  catTextActive: { color: "#fff", fontWeight: "bold" },
+  catBtnActive: {
+    backgroundColor: theme.accent,
+    borderColor: theme.accent,
+  },
+  catText: { 
+    fontSize: 12, 
+    color: theme.textMuted 
+  },
+  catTextActive: { 
+    color: theme.accentText, 
+    fontWeight: "bold" 
+  },
   itemRow: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#fff",
+    backgroundColor: theme.surface,
+    borderWidth: 1,
+    borderColor: theme.border,
     padding: 12,
     borderRadius: 8,
     marginBottom: 8,
   },
-  itemInfo: { flex: 1 },
-  itemName: { fontSize: 16, fontWeight: "500" },
-  packed: { textDecorationLine: "line-through", color: "#888" },
-  itemCat: { fontSize: 12, color: "#666", marginTop: 2 },
-  delBtn: { paddingHorizontal: 10, paddingVertical: 6 },
-  delText: { color: "#d32f2f", fontWeight: "bold" },
+  itemInfo: { 
+    flex: 1
+   },
+  itemName: {
+     fontSize: 16,
+     fontWeight: "500",
+     color: theme.text 
+    },
+  packed: { 
+    textDecorationLine: "line-through", 
+    color: theme.packedText 
+  },
+  itemCat: { fontSize: 12, 
+    color: theme.textMuted, 
+    marginTop: 2 
+  },
+  delBtn: { 
+    paddingHorizontal: 10, 
+    paddingVertical: 6 
+  },
+  delText: { 
+    color: theme.danger, 
+    fontWeight: "bold" 
+  },
 })
+
